@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo de Bonificação</title>
+    <link rel="stylesheet" href="/css/estilo.css">
+</head>
+<body>
+
+    <h1>Cálculo de Bonificação</h1>
+
+    <%
+        let cssErro = {
+            nome: "",
+            cpf: "",
+            compra: ""
+        };
+
+        let msgErro = {
+            nome: "",
+            cpf: "",
+            compra: ""
+        };
+
+        if(listaErros){
+            listaErros.errors.forEach((itemErro) => {
+
+                if(itemErro.path === "nome"){
+                    cssErro.nome = "erroForm";
+                    msgErro.nome = itemErro.msg;
+                }
+
+                if(itemErro.path === "cpf"){
+                    cssErro.cpf = "erroForm";
+                    msgErro.cpf = itemErro.msg;
+                }
+
+                if(itemErro.path === "compra"){
+                    cssErro.compra = "erroForm";
+                    msgErro.compra = itemErro.msg;
+                }
+
+            });
+        }
+    %>
+
+    <form action="/classificar" method="post">
+
+        <label for="nome">Nome Completo:</label><br>
+        <input
+            type="text"
+            name="nome"
+            id="nome"
+            class="<%= cssErro.nome %>"
+            value="<%= valores1.nome %>">
+        <span><%= msgErro.nome %></span>
+
+        <br><br>
+
+        <label for="cpf">CPF:</label><br>
+        <input
+            type="text"
+            name="cpf"
+            id="cpf"
+            class="<%= cssErro.cpf %>"
+            value="<%= valores2.cpf %>">
+        <span><%= msgErro.cpf %></span>
+
+        <br><br>
+
+        <label for="compra">Valor da Compra:</label><br>
+        <input
+            type="text"
+            name="compra"
+            id="compra"
+            class="<%= cssErro.compra %>"
+            value="<%= compra.compra %>">
+        <span><%= msgErro.compra %></span>
+
+        <br><br>
+
+        <button type="submit">Calcular</button>
+
+    </form>
+
+    <% if(resultado){ %>
+
+        <h2>Resultado</h2>
+
+        <p>
+            <strong>Nome:</strong>
+            <%= resultado.valores1 %>
+        </p>
+
+        <p>
+            <strong>CPF:</strong>
+            <%= resultado.valores2 %>
+        </p>
+
+        <p>
+            <strong>Valor da Compra:</strong>
+            R$ <%= resultado.compra.toFixed(2) %>
+        </p>
+
+        <p>
+            <strong>Percentual:</strong>
+            <%= resultado.prcnt %>%
+        </p>
+
+        <p>
+            <strong>Valor do Desconto:</strong>
+            R$ <%= resultado.desc.toFixed(2) %>
+        </p>
+
+        <p>
+            <strong>Valor Final:</strong>
+            R$ <%= resultado.final.toFixed(2) %>
+        </p>
+
+    <% } %>
+
+</body>
+</html>
